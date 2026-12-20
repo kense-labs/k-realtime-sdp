@@ -1,6 +1,6 @@
 namespace realtime_sdp;
 import std;
-import .internal.core;
+import .internal.realtime_sdp_core;
 
 struct SdpOffer {
     ok:             bool = false,
@@ -51,9 +51,9 @@ fn parse_offer(sdp: const u8[:]) -> SdpOffer {
                 else if line[0] == 115 { has_s = true; } // 's'
                 else if line[0] == 109 { // 'm'
                     media_count += 1;
-                    if core::starts_with(line, "m=audio ") { audio = true; }
-                    if core::starts_with(line, "m=video ") { video = true; }
-                } else if core::starts_with(line, "a=ice-ufrag:") {
+                    if realtime_sdp_core::starts_with(line, "m=audio ") { audio = true; }
+                    if realtime_sdp_core::starts_with(line, "m=video ") { video = true; }
+                } else if realtime_sdp_core::starts_with(line, "a=ice-ufrag:") {
                     ice = true;
                 }
             }
