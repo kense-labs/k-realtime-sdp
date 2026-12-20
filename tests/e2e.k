@@ -18,5 +18,17 @@ fn main() {
     // 03: audio-only offer
     let r2 = realtime_sdp::parse_offer("v=0\no=x\ns=call\nm=audio 5004 RTP 0");
     assert(r2.ok && r2.media_sections == 1 && r2.has_audio && !r2.has_video);
+    // diagnostic coverage
+    assert(realtime_sdp::sdp_diagnostic(0) == "ok");
+    assert(realtime_sdp::sdp_diagnostic(1) == "invalid_sdp_version_or_line");
+    assert(realtime_sdp::sdp_diagnostic(2) == "missing_required_sdp_origin_or_session");
+    assert(realtime_sdp::sdp_diagnostic(3) == "sdp_contains_no_media_sections");
+    assert(realtime_sdp::sdp_diagnostic(99) == "unknown_sdp_error");
+    assert(realtime_sdp::sdp_diagnostic(-1) == "unknown_sdp_error");
+    // edge coverage
+    let e4 = realtime_sdp::parse_offer("v=0");
+    assert(!e4.ok && e4.rc == 1);
+    let e5 = realtime_sdp::parse_offer("v=0\nbadline\no=x\ns=-\nm=audio 9 RTP 0");
+    assert(!e5.ok && e5.rc == 1);
     print("E2E OK");
 }
