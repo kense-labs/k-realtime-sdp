@@ -11,7 +11,7 @@ struct SdpOffer {
     has_ice:        bool = false,
 }
 
-fn sdp_diagnostic(rc: i64) -> const u8[:] {
+inline fn sdp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_sdp_version_or_line"; }
     if rc == 2 { return "missing_required_sdp_origin_or_session"; }
